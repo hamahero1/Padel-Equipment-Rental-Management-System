@@ -1,0 +1,17 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+/// An equipment category in Firestore: categories/{id}
+/// e.g. Padel Rackets, Balls, Shoes, Bags, Accessories.
+class Category {
+  final String id;
+  final String name;
+
+  const Category({required this.id, required this.name});
+
+  factory Category.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final d = doc.data() ?? {};
+    return Category(id: doc.id, name: d['name'] ?? '');
+  }
+
+  Map<String, dynamic> toMap() => {'name': name};
+}
