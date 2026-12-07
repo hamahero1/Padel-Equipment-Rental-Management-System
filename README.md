@@ -70,4 +70,5 @@ flutter run
 | Member 3 | Cart & rentals |
 | Member 4 | Categories & products |
 | Member 5 | Search (text / voice / barcode) |
-| Member 6 | Facility owner |
+| Member 6 | Facility owner: equipment (add / edit / delete, price & quantity) |
+| Member 7 | Facility owner: categories, dashboard, transactions report |
