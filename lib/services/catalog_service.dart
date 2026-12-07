@@ -3,60 +3,45 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/category.dart';
 import '../models/equipment.dart';
 
-/// READ-ONLY access to categories and equipment.
-/// (Adding / editing / deleting is in owner_service.dart - Member 6.)
+/// READ-ONLY access to categories and equipment (live from Firestore).
+/// Adding / editing / deleting is in owner_service.dart (Member 6).
 class CatalogService {
-  CatalogService._();
-  static final CatalogService instance = CatalogService._();
+  static final instance = CatalogService();
+  final _equipment = FirebaseFirestore.instance.collection('equipment');
 
-  final _db = FirebaseFirestore.instance;
+  Stream<List<Category>> categories() => FirebaseFirestore.instance
+      .collection('categories')
+      .orderBy('name')
+      .snapshots()
+      .map((s) => s.docs.map(Category.fromDoc).toList());
 
-  CollectionReference<Map<String, dynamic>> get categoriesRef =>
-      _db.collection('categories');
-  CollectionReference<Map<String, dynamic>> get equipmentRef =>
-      _db.collection('equipment');
+  Stream<List<Equipment>> allEquipment() =>
+      _list(_equipment.orderBy('nameLower'));
 
-  /// Live list of all categories, sorted by name.
-  Stream<List<Category>> categories() {
-    return categoriesRef.orderBy('name').snapshots().map(
-          (snap) => snap.docs.map(Category.fromDoc).toList(),
-        );
-  }
+  Stream<List<Equipment>> equipmentByCategory(String categoryId) =>
+      _list(_equipment.where('categoryId', isEqualTo: categoryId), sort: true);
 
-  /// Live list of all equipment, sorted by name.
-  Stream<List<Equipment>> allEquipment() {
-    return equipmentRef.orderBy('nameLower').snapshots().map(
-          (snap) => snap.docs.map(Equipment.fromDoc).toList(),
-        );
-  }
+  Stream<Equipment?> equipmentById(String id) => _equipment
+      .doc(id)
+      .snapshots()
+      .map((doc) => doc.exists ? Equipment.fromDoc(doc) : null);
 
-  /// Live list of the equipment in one category.
-  Stream<List<Equipment>> equipmentByCategory(String categoryId) {
-    return equipmentRef
-        .where('categoryId', isEqualTo: categoryId)
-        .snapshots()
-        .map((snap) {
-      final list = snap.docs.map(Equipment.fromDoc).toList();
-      list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-      return list;
-    });
-  }
-
-  /// Live updates of a single piece of equipment.
-  Stream<Equipment?> equipmentById(String id) {
-    return equipmentRef
-        .doc(id)
-        .snapshots()
-        .map((doc) => doc.exists ? Equipment.fromDoc(doc) : null);
-  }
-
-  /// Finds equipment by its barcode (null if not found).
+  /// Equipment with this barcode, or null.
   Future<Equipment?> findByBarcode(String barcode) async {
-    final snap = await equipmentRef
+    final s = await _equipment
         .where('barcode', isEqualTo: barcode.trim())
-        .limit(1)
         .get();
-    if (snap.docs.isEmpty) return null;
-    return Equipment.fromDoc(snap.docs.first);
+    return s.docs.isEmpty ? null : Equipment.fromDoc(s.docs.first);
   }
+
+  Stream<List<Equipment>> _list(
+    Query<Map<String, dynamic>> q, {
+    bool sort = false,
+  }) => q.snapshots().map((s) {
+    final list = s.docs.map(Equipment.fromDoc).toList();
+    if (sort) {
+      list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    }
+    return list;
+  });
 }

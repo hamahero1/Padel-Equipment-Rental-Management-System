@@ -22,25 +22,15 @@ import 'screens/search/search_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  runApp(const PadelRentalApp());
-}
-
-class PadelRentalApp extends StatelessWidget {
-  const PadelRentalApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(
+    ChangeNotifierProvider(
       create: (_) => CartProvider(),
       child: MaterialApp(
         title: AppInfo.appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
-        // AuthGate decides: Login screen, Player home or Owner dashboard.
-        home: const AuthGate(),
+        home: const AuthGate(), // shows Login, Player home or Owner dashboard
         routes: {
           AppRoutes.login: (_) => const LoginScreen(),
           AppRoutes.signup: (_) => const SignupScreen(),
@@ -52,10 +42,9 @@ class PadelRentalApp extends StatelessWidget {
           AppRoutes.ownerDashboard: (_) => const OwnerDashboardScreen(),
           AppRoutes.manageCategories: (_) => const ManageCategoriesScreen(),
           AppRoutes.manageEquipment: (_) => const ManageEquipmentScreen(),
-          AppRoutes.transactionsReport: (_) =>
-              const TransactionsReportScreen(),
+          AppRoutes.transactionsReport: (_) => const TransactionsReportScreen(),
         },
       ),
-    );
-  }
+    ),
+  );
 }
