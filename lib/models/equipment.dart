@@ -2,23 +2,11 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// A piece of equipment in Firestore: equipment/{id}
 class Equipment {
-  final String id;
-  final String name;
-  final String description;
-  final String categoryId;
-  final String categoryName;
-
-  /// Rental price for ONE piece for ONE hour.
-  final double pricePerHour;
-
-  /// How many pieces are available for rent right now.
-  final int quantity;
-
-  /// Barcode printed on the item (used by "search by barcode").
-  final String barcode;
-
-  /// Optional picture link (https://...). Empty = show an icon.
-  final String imageUrl;
+  final String id, name, description, categoryId, categoryName;
+  final double pricePerHour; // price of ONE piece for ONE hour
+  final int quantity; // pieces available for rent now
+  final String barcode; // used by "search by barcode"
+  final String imageUrl; // optional picture link (empty = show an icon)
 
   const Equipment({
     required this.id,
@@ -50,14 +38,14 @@ class Equipment {
   }
 
   Map<String, dynamic> toMap() => {
-        'name': name,
-        'nameLower': name.toLowerCase(),
-        'description': description,
-        'categoryId': categoryId,
-        'categoryName': categoryName,
-        'pricePerHour': pricePerHour,
-        'quantity': quantity,
-        'barcode': barcode,
-        'imageUrl': imageUrl,
-      };
+    'name': name,
+    'nameLower': name.toLowerCase(), // for sorting by name
+    'description': description,
+    'categoryId': categoryId,
+    'categoryName': categoryName,
+    'pricePerHour': pricePerHour,
+    'quantity': quantity,
+    'barcode': barcode,
+    'imageUrl': imageUrl,
+  };
 }
