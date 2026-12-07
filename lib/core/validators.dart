@@ -1,41 +1,32 @@
-/// Reusable form validators (used by auth and owner forms).
+/// Form validators: return an error text, or null when the value is OK.
 class Validators {
-  Validators._();
+  static String? required(String? v, [String field = 'This field']) =>
+      (v ?? '').trim().isEmpty ? '$field is required' : null;
 
-  static String? required(String? value, [String field = 'This field']) {
-    if (value == null || value.trim().isEmpty) return '$field is required';
-    return null;
+  static String? email(String? v) =>
+      required(v, 'Email') ??
+      (RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v!.trim())
+          ? null
+          : 'Enter a valid email');
+
+  static String? password(String? v) =>
+      (v ?? '').length < 6 ? 'Password must be at least 6 characters' : null;
+
+  static String? phone(String? v) =>
+      required(v, 'Phone') ??
+      (RegExp(r'^\+?[0-9]{8,15}$').hasMatch(v!.trim())
+          ? null
+          : 'Enter a valid phone number');
+
+  static String? positiveNumber(String? v, [String field = 'Value']) {
+    final n = double.tryParse(v?.trim() ?? '');
+    return n == null || n <= 0 ? '$field must be a number above 0' : null;
   }
 
-  static String? email(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Email is required';
-    final ok = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value.trim());
-    return ok ? null : 'Enter a valid email';
-  }
-
-  static String? password(String? value) {
-    if (value == null || value.isEmpty) return 'Password is required';
-    if (value.length < 6) return 'Password must be at least 6 characters';
-    return null;
-  }
-
-  static String? phone(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Phone is required';
-    final ok = RegExp(r'^\+?[0-9]{8,15}$').hasMatch(value.trim());
-    return ok ? null : 'Enter a valid phone number';
-  }
-
-  static String? positiveNumber(String? value, [String field = 'Value']) {
-    final n = double.tryParse(value?.trim() ?? '');
-    if (n == null) return '$field must be a number';
-    if (n <= 0) return '$field must be greater than 0';
-    return null;
-  }
-
-  static String? nonNegativeInt(String? value, [String field = 'Value']) {
-    final n = int.tryParse(value?.trim() ?? '');
-    if (n == null) return '$field must be a whole number';
-    if (n < 0) return '$field cannot be negative';
-    return null;
+  static String? nonNegativeInt(String? v, [String field = 'Value']) {
+    final n = int.tryParse(v?.trim() ?? '');
+    return n == null || n < 0
+        ? '$field must be a whole number, 0 or more'
+        : null;
   }
 }
