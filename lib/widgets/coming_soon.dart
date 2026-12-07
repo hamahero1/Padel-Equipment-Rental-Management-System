@@ -24,8 +24,10 @@ class ComingSoon extends StatelessWidget {
               const SizedBox(height: 16),
               Text(title, style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 8),
-              Text('Coming soon - implemented by $owner',
-                  textAlign: TextAlign.center),
+              Text(
+                'Coming soon - implemented by $owner',
+                textAlign: TextAlign.center,
+              ),
             ],
           ),
         ),
