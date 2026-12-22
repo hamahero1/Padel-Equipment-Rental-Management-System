@@ -22,6 +22,7 @@ class CartProvider extends ChangeNotifier {
 
   /// Adds pieces. Returns false if there is not enough stock.
   bool add(Equipment e, [int quantity = 1]) {
+    if (quantity <= 0) return false;
     if (quantityOf(e.id) + quantity > e.quantity) return false;
     _items.putIfAbsent(e.id, () => CartItem(e, 0)).quantity += quantity;
     notifyListeners();

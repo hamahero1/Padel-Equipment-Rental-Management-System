@@ -23,7 +23,10 @@ class _EquipmentDetailsScreenState extends State<EquipmentDetailsScreen> {
   int _quantity = 1;
 
   void _addToCart(Equipment e) {
-    context.read<CartProvider>().add(e, _quantity);
+    if (!context.read<CartProvider>().add(e, _quantity)) {
+      showMsg(context, 'Not enough stock for the requested quantity.');
+      return;
+    }
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
