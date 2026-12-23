@@ -8,7 +8,7 @@ import '../../services/catalog_service.dart';
 import '../../services/owner_service.dart';
 import 'equipment_form_screen.dart';
 
-/// Owner: all equipment with add / edit / delete and "set price & quantity".
+
 class ManageEquipmentScreen extends StatelessWidget {
   const ManageEquipmentScreen({super.key});
 
@@ -19,7 +19,7 @@ class ManageEquipmentScreen extends StatelessWidget {
     }
   }
 
-  /// Small dialog to change the rental price and available quantity.
+
   Future<void> _priceAndQuantity(BuildContext context, Equipment e) async {
     final price = TextEditingController(text: '${e.pricePerHour}');
     final qty = TextEditingController(text: '${e.quantity}');
@@ -72,7 +72,7 @@ class ManageEquipmentScreen extends StatelessWidget {
                   onTap: () => edit(e),
                   leading: CircleAvatar(
                     backgroundColor: e.inStock ? null : Colors.red.shade100,
-                    child: Text('${e.quantity}'), // pieces available
+                    child: Text('${e.quantity}'),
                   ),
                   title: Text(e.name),
                   subtitle: Text(

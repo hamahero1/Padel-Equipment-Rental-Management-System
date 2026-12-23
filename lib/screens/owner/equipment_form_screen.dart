@@ -8,7 +8,7 @@ import '../../services/catalog_service.dart';
 import '../../services/owner_service.dart';
 import '../search/barcode_scanner_screen.dart';
 
-/// Add new equipment (equipment == null) or edit existing equipment.
+
 class EquipmentFormScreen extends StatefulWidget {
   final Equipment? equipment;
   const EquipmentFormScreen([this.equipment, Key? key]) : super(key: key);
@@ -36,7 +36,7 @@ class _EquipmentFormScreenState extends State<EquipmentFormScreen> {
     try {
       await OwnerService.instance.saveEquipment(
         Equipment(
-          id: e?.id ?? '', // empty id = add new
+          id: e?.id ?? '',
           name: _name.text.trim(),
           description: _description.text.trim(),
           categoryId: category.id,
@@ -66,7 +66,7 @@ class _EquipmentFormScreenState extends State<EquipmentFormScreen> {
         CatalogService.instance.categories(),
         'Create a category first (Owner > Categories).',
         (categories) {
-          // If the saved category was deleted, the owner must choose a new one.
+
           if (!categories.any((c) => c.id == _categoryId)) _categoryId = null;
           const number = TextInputType.numberWithOptions(decimal: true);
           return Form(
